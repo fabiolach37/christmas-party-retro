@@ -1,0 +1,40 @@
+# Christmas Party — Retro Arcade
+
+## Qué incluye
+- Interfaz retro navideña adaptable a celular.
+- Salas con código de 6 caracteres y límite de 10 participantes.
+- Inicio de sesión anónimo con Firebase.
+- Sala en tiempo real, marcador y cuatro minijuegos (carrera, trivia, memoria y ruleta).
+
+## Importante
+El proyecto está preparado para Firebase, pero **no queda conectado ni publicado automáticamente**. Para jugar entre celulares hay que crear un proyecto Firebase y publicar estos archivos en un hosting HTTPS.
+
+## Configuración de Firebase (gratuita para empezar)
+1. Entrá a https://console.firebase.google.com/ y creá un proyecto.
+2. En Authentication > Sign-in method, activá **Anonymous**.
+3. En Realtime Database, creá una base de datos.
+4. En Project settings > Your apps, registrá una aplicación web y copiá la configuración.
+5. Abrí `index.html` y reemplazá los valores `PEGAR_...` del objeto `firebaseConfig`.
+6. En Realtime Database > Rules, para una prueba familiar podés usar reglas de desarrollo:
+   {
+     "rules": {
+       "rooms": {
+         "$room": {
+           ".read": true,
+           ".write": true
+         }
+       }
+     }
+   }
+   Estas reglas son abiertas: usalas solo para una prueba privada y temporal. Antes de compartir ampliamente, hay que endurecerlas con reglas que exijan autenticación y validen participantes/host.
+
+## Publicación
+La opción sencilla es Firebase Hosting:
+1. Instalá Node.js y Firebase CLI (`npm install -g firebase-tools`).
+2. En esta carpeta ejecutá `firebase login`.
+3. Ejecutá `firebase init hosting`, elegí tu proyecto, usá `.` como public directory y configurá como single-page app: No.
+4. Ejecutá `firebase deploy`.
+5. Compartí el enlace HTTPS generado.
+
+## Nota de juego
+Es un prototipo inicial: carrera y trivia comparten estado; memoria y ruleta se juegan desde cada dispositivo. Para una competición plenamente sincronizada y resistente a trampas conviene trasladar la lógica de puntuación y validación al servidor y reforzar las reglas de la base de datos.
