@@ -300,15 +300,15 @@ let area=$('gameArea');
 if(phase==='race'){
 $('gameTitle').textContent='🦌 CARRERA DE RENOS';
 area.innerHTML=`
-<p>¡Apretá el botón para avanzar! El primero en llegar a 20 pasos gana.</p>
+<p>¡Apretá el botón para avanzar! El primero en llegar a 5 pasos gana.</p>
 <div class="big">🏁 ${Object.values(d.players||{}).map(p=>
-`${esc(p.name)}: ${'🦌'.repeat(Math.min(10,Math.floor((p.progress||0)/2)))} ${p.progress||0}/20`
+`${esc(p.name)}: ${'🦌'.repeat(Math.min(5,p.progress||0))} ${p.progress||0}/5`
 ).join('<br>')}</div>
 <button id="raceBtn">¡CORRER! +1 PASO</button>`;
 $('raceBtn').onclick=async()=>{
 let p=ref(db,`rooms/${room}/players/${uid}/progress`);
-let result=await runTransaction(p,v=>Math.min(20,(v||0)+1));
-if(result.committed&&result.snapshot.val()>=20){
+let result=await runTransaction(p,v=>Math.min(5,(v||0)+1));
+if(result.committed&&result.snapshot.val()>=5){
 await addPoints(10);
 await nextRound();
 }
