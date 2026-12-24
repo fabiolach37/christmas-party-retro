@@ -1,104 +1,445 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas Party — Retro Arcade</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 :root{--bg:#071b18;--panel:#102d28;--green:#55e38b;--red:#ff5964;--gold:#ffd166;--ice:#b8f3ff;--white:#f7f5e8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#17443a,#061411 65%);color:var(--white);font-family:'VT323',monospace;font-size:23px;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#17443a,#061411 65%);color:var(--white);font-family:'VT323',monospace;font-size:23px;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:31px 31px}
-.wrap{max-width:900px;margin:auto;padding:20px;position:relative}.top{text-align:center;padding:22px 10px 12px}
+.wrap{max-width:900px;margin:auto;padding:20px;position:relative}
+.top{text-align:center;padding:22px 10px 12px}
 h1{font:clamp(22px,5vw,42px) 'Press Start 2P';line-height:1.5;color:var(--gold);text-shadow:4px 4px #a33b35,7px 7px #000;margin:12px 0}
-.subtitle{color:var(--ice);font-size:28px}.panel{background:rgba(16,45,40,.96);border:4px solid var(--green);box-shadow:7px 7px 0 #020b09;padding:22px;margin:18px 0}
-h2{font:15px 'Press Start 2P';color:var(--gold);line-height:1.7}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.subtitle{color:var(--ice);font-size:28px}
+.panel{background:rgba(16,45,40,.96);border:4px solid var(--green);box-shadow:7px 7px 0 #020b09;padding:22px;margin:18px 0}
+h2{font:15px 'Press Start 2P';color:var(--gold);line-height:1.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input,button{font:22px 'VT323';padding:10px 13px;border:3px solid #06110f;border-radius:0}
 input{background:#f7f5e8;color:#102d28;min-width:0;flex:1}
 button{background:var(--gold);color:#251b0c;cursor:pointer;box-shadow:4px 4px #000;font-weight:bold}
-button:hover{transform:translate(-1px,-1px);filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}
-button.secondary{background:var(--ice)}button.danger{background:var(--red);color:white}
-.hidden{display:none!important}.muted{color:#b9d5cb}.status{color:var(--green);min-height:25px}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}
-.player{background:#071b18;border:2px solid #397b64;padding:9px;text-align:center}.player.me{border-color:var(--gold);color:var(--gold)}
-.pixel{font-size:42px;display:block}.big{font-size:32px;color:var(--ice)}.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gamecard{border:3px solid #397b64;background:#071b18;padding:15px;text-align:center}.gamecard b{display:block;color:var(--gold);font-size:27px}.gamecard span{font-size:42px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.answers button{min-height:62px;background:#d7f5eb}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.card{height:75px;font-size:32px;background:#17443a;color:white;border:3px solid var(--ice)}.card.open{background:#f7f5e8;color:#102d28}
+button:hover{transform:translate(-1px,-1px);filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:var(--ice)}
+button.danger{background:var(--red);color:white}
+.hidden{display:none!important}
+.muted{color:#b9d5cb}
+.status{color:var(--green);min-height:25px}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}
+.player{background:#071b18;border:2px solid #397b64;padding:9px;text-align:center}
+.player.me{border-color:var(--gold);color:var(--gold)}
+.pixel{font-size:42px;display:block}
+.big{font-size:32px;color:var(--ice)}
+.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gamecard{border:3px solid #397b64;background:#071b18;padding:15px;text-align:center}
+.gamecard b{display:block;color:var(--gold);font-size:27px}
+.gamecard span{font-size:42px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.answers button{min-height:62px;background:#d7f5eb}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.card{height:75px;font-size:32px;background:#17443a;color:white;border:3px solid var(--ice)}
+.card.open{background:#f7f5e8;color:#102d28}
 .scoreline{display:flex;justify-content:space-between;border-bottom:1px dashed #57947c;padding:5px}
 footer{text-align:center;color:#8bb4a5;font-size:18px;padding:20px}
-@media(max-width:520px){.wrap{padding:12px}.panel{padding:15px}.gamegrid{grid-template-columns:1fr}.cards{gap:5px}.card{height:62px}.answers{grid-template-columns:1fr}}
+@media(max-width:520px){
+.wrap{padding:12px}.panel{padding:15px}.gamegrid{grid-template-columns:1fr}
+.cards{gap:5px}.card{height:62px}.answers{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div style="font-size:48px">🎄 🎅🏻 ❄️</div><h1>CHRISTMAS<br>PARTY</h1><div class="subtitle">★ RETRO ARCADE ★</div><div class="muted">MULTIJUGADOR · HASTA 10 JUGADORES</div></header>
+<body>
+<main class="wrap">
+<header class="top">
+<div style="font-size:48px">🎄 🎅🏻 ❄️</div>
+<h1>CHRISTMAS<br>PARTY</h1>
+<div class="subtitle">★ RETRO ARCADE ★</div>
+<div class="muted">MULTIJUGADOR · HASTA 10 JUGADORES</div>
+</header>
+
 <section id="home" class="panel">
 <h2>INSERT COIN TO PLAY</h2>
 <p>Entrá a la fiesta navideña. Creá una sala o unite con el código de tus amigos.</p>
-<div class="row"><input id="name" maxlength="16" placeholder="Tu nombre de jugador"><button id="create">CREAR SALA</button></div>
-<div class="row" style="margin-top:12px"><input id="code" maxlength="6" placeholder="CÓDIGO DE SALA"><button class="secondary" id="join">UNIRSE</button></div>
+<div class="row">
+<input id="name" maxlength="16" placeholder="Tu nombre de jugador">
+<button id="create">CREAR SALA</button>
+</div>
+<div class="row" style="margin-top:12px">
+<input id="code" maxlength="6" placeholder="CÓDIGO DE SALA">
+<button class="secondary" id="join">UNIRSE</button>
+</div>
 <p id="homeMsg" class="status"></p>
 </section>
+
 <section id="lobby" class="panel hidden">
-<div class="row" style="justify-content:space-between"><h2>SALA <span id="roomCode" class="big"></span></h2><button class="secondary" id="copy">COPIAR CÓDIGO</button></div>
-<p>Compartí el código con tus amigos. Máximo 10 jugadores.</p><div id="players" class="players"></div>
+<div class="row" style="justify-content:space-between">
+<h2>SALA <span id="roomCode" class="big"></span></h2>
+<button class="secondary" id="copy">COPIAR CÓDIGO</button>
+</div>
+<p>Compartí el código con tus amigos. Máximo 10 jugadores.</p>
+<div id="players" class="players"></div>
 <p id="lobbyMsg" class="status">Esperando jugadores...</p>
 <button id="start" class="hidden">▶ INICIAR TORNEO</button>
 <button class="secondary" id="leave">SALIR DE LA SALA</button>
 </section>
+
 <section id="games" class="panel hidden">
-<div class="row" style="justify-content:space-between"><h2 id="gameTitle">TORNEO NAVIDEÑO</h2><span id="round" class="big"></span></div>
+<div class="row" style="justify-content:space-between">
+<h2 id="gameTitle">TORNEO NAVIDEÑO</h2>
+<span id="round" class="big"></span>
+</div>
 <div id="gameArea"></div>
 <p id="gameMsg" class="status"></p>
 <div id="scores"></div>
 </section>
+
 <footer>★ FELICES FIESTAS ★<br>Una noche, cuatro juegos y un campeón.</footer>
 </main>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,set,get,update,onValue,runTransaction,remove,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {
+getDatabase,ref,set,get,update,onValue,runTransaction,remove,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDFc-0kDE8ujcbqB5rko70QttGtkIdUFGc",
-  authDomain: "christmas-party-retro.firebaseapp.com",
-  databaseURL: "https://christmas-party-retro-default-rtdb.firebaseio.com",
-  projectId: "christmas-party-retro",
-  storageBucket: "christmas-party-retro.firebasestorage.app",
-  messagingSenderId: "696695864058",
-  appId: "1:696695864058:web:51d95ba688f4f86f4fa743"
+apiKey: "AIzaSyDFc-0kDE8ujcbqB5rko70QttGtkIdUFGc",
+authDomain: "christmas-party-retro.firebaseapp.com",
+databaseURL: "https://christmas-party-retro-default-rtdb.firebaseio.com",
+projectId: "christmas-party-retro",
+storageBucket: "christmas-party-retro.firebasestorage.app",
+messagingSenderId: "696695864058",
+appId: "1:696695864058:web:51d95ba688f4f86f4fa743"
 };
-const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PEGAR_"));
-let db,uid,room,me,isHost=false,unsubscribe=null,roomData=null,turnTimer=null;
+
+let db,uid,room,me,isHost=false,unsubscribe=null,roomData=null;
+let memoryState=null;
+let advancing=false;
+
 const $=id=>document.getElementById(id);
-const show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden');
+const show=id=>$(id).classList.remove('hidden');
+const hide=id=>$(id).classList.add('hidden');
 const say=(id,msg)=>$(id).textContent=msg;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function playersList(){return Object.values(roomData?.players||{}).filter(p=>p.online)}
-function scoreHTML(){let ps=Object.values(roomData?.players||{}).sort((a,b)=>(b.score||0)-(a.score||0));$('scores').innerHTML='<h2>MARCADOR</h2>'+ps.map((p,i)=>`<div class="scoreline"><span>${i+1}. ${esc(p.name)}</span><b>${p.score||0} pts</b></div>`).join('')}
-function renderLobby(){if(!roomData)return;$('players').innerHTML=playersList().map(p=>`<div class="player ${p.uid===uid?'me':''}"><span class="pixel">${p.avatar||'🎄'}</span>${esc(p.name)}${p.uid===roomData.host?' ★':''}</div>`).join('');$('start').classList.toggle('hidden',!isHost||playersList().length<1);say('lobbyMsg',`${playersList().length}/10 JUGADORES CONECTADOS`)}
-function listen(){if(unsubscribe)unsubscribe();unsubscribe=onValue(ref(db,`rooms/${room}`),snap=>{roomData=snap.val();if(!roomData)return;renderLobby();if(roomData.started){hide('lobby');show('games');renderGame()}else{show('lobby');hide('games')}})}
-async function enterRoom(code,host){room=code;isHost=host;me={uid,name:$('name').value.trim()||'Jugador',avatar:['🧑‍🎄','🦌','⛄','🎁','🐧','🧝','⭐','🍪','🔔','🎅'][Math.floor(Math.random()*10)],score:0,online:true};let r=ref(db,`rooms/${room}`);if(host){await set(r,{host:uid,started:false,round:0,players:{[uid]:me},createdAt:serverTimestamp()})}else{let s=await get(r);if(!s.exists())throw Error('No existe esa sala. Revisá el código.');let d=s.val();if(Object.keys(d.players||{}).length>=10)throw Error('La sala está llena.');await update(ref(db,`rooms/${room}/players/${uid}`),me)}$('roomCode').textContent=room;hide('home');show('lobby');listen()}
-async function init(){if(!configured){say('homeMsg','Falta configurar Firebase. Abrí el archivo LEEME para publicar y activar el multijugador.');$('create').disabled=true;$('join').disabled=true;return}try{const app=initializeApp(firebaseConfig);db=getDatabase(app);const auth=getAuth(app);const cred=await signInAnonymously(auth);uid=cred.user.uid;say('homeMsg','Conectado. ¡Listo para jugar!')}catch(e){say('homeMsg','No se pudo conectar: '+e.message)}}
-$('create').onclick=async()=>{if(!db)return;say('homeMsg','Creando sala...');try{await enterRoom(randomCode(),true)}catch(e){say('homeMsg',e.message)}};
-$('join').onclick=async()=>{if(!db)return;let c=$('code').value.trim().toUpperCase();if(c.length!==6){say('homeMsg','Ingresá un código de 6 caracteres.');return}try{await enterRoom(c,false)}catch(e){say('homeMsg',e.message)}};
-$('copy').onclick=async()=>{await navigator.clipboard.writeText(room);say('lobbyMsg','¡Código copiado! Compartilo con tus amigos.')};
-$('leave').onclick=async()=>{if(room&&uid)await remove(ref(db,`rooms/${room}/players/${uid}`));if(unsubscribe)unsubscribe();room=null;roomData=null;hide('lobby');hide('games');show('home')};
-$('start').onclick=async()=>{await update(ref(db,`rooms/${room}`),{started:true,round:1,phase:'race',phaseData:{}})};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function randomCode(){
+return Math.random().toString(36).slice(2,8).toUpperCase();
+}
+
+function playersList(){
+return Object.values(roomData?.players||{}).filter(p=>p.online);
+}
+
+function scoreHTML(){
+let ps=Object.values(roomData?.players||{}).sort((a,b)=>(b.score||0)-(a.score||0));
+$('scores').innerHTML='<h2>MARCADOR</h2>'+
+ps.map((p,i)=>`<div class="scoreline"><span>${i+1}. ${esc(p.name)}</span><b>${p.score||0} pts</b></div>`).join('');
+}
+
+function renderLobby(){
+if(!roomData)return;
+$('players').innerHTML=playersList().map(p=>
+`<div class="player ${p.uid===uid?'me':''}">
+<span class="pixel">${p.avatar||'🎄'}</span>
+${esc(p.name)}${p.uid===roomData.host?' ★':''}
+</div>`).join('');
+$('start').classList.toggle('hidden',!isHost||playersList().length<1);
+say('lobbyMsg',`${playersList().length}/10 JUGADORES CONECTADOS`);
+}
+
+function listen(){
+if(unsubscribe)unsubscribe();
+unsubscribe=onValue(ref(db,`rooms/${room}`),snap=>{
+roomData=snap.val();
+if(!roomData)return;
+renderLobby();
+if(roomData.started){
+hide('lobby');
+show('games');
+renderGame();
+}else{
+show('lobby');
+hide('games');
+}
+});
+}
+
+async function enterRoom(code,host){
+room=code;
+isHost=host;
+me={
+uid,
+name:$('name').value.trim()||'Jugador',
+avatar:['🧑‍🎄','🦌','⛄','🎁','🐧','🧝','⭐','🍪','🔔','🎅'][Math.floor(Math.random()*10)],
+score:0,progress:0,online:true
+};
+let r=ref(db,`rooms/${room}`);
+
+if(host){
+await set(r,{
+host:uid,started:false,round:0,players:{[uid]:me},
+createdAt:serverTimestamp()
+});
+}else{
+let s=await get(r);
+if(!s.exists())throw Error('No existe esa sala. Revisá el código.');
+let d=s.val();
+if(Object.keys(d.players||{}).length>=10)throw Error('La sala está llena.');
+await set(ref(db,`rooms/${room}/players/${uid}`),me);
+}
+
+$('roomCode').textContent=room;
+hide('home');
+show('lobby');
+listen();
+}
+
+async function init(){
+try{
+const app=initializeApp(firebaseConfig);
+db=getDatabase(app);
+const auth=getAuth(app);
+const cred=await signInAnonymously(auth);
+uid=cred.user.uid;
+say('homeMsg','Conectado. ¡Listo para jugar!');
+}catch(e){
+say('homeMsg','No se pudo conectar: '+e.message);
+}
+}
+
+$('create').onclick=async()=>{
+if(!db)return;
+say('homeMsg','Creando sala...');
+try{await enterRoom(randomCode(),true)}
+catch(e){say('homeMsg',e.message)}
+};
+
+$('join').onclick=async()=>{
+if(!db)return;
+let c=$('code').value.trim().toUpperCase();
+if(c.length!==6){
+say('homeMsg','Ingresá un código de 6 caracteres.');
+return;
+}
+try{await enterRoom(c,false)}
+catch(e){say('homeMsg',e.message)}
+};
+
+$('copy').onclick=async()=>{
+try{
+await navigator.clipboard.writeText(room);
+say('lobbyMsg','¡Código copiado! Compartilo con tus amigos.');
+}catch(e){
+say('lobbyMsg','Tu código de sala es: '+room);
+}
+};
+
+$('leave').onclick=async()=>{
+if(room&&uid)await remove(ref(db,`rooms/${room}/players/${uid}`));
+if(unsubscribe)unsubscribe();
+room=null;roomData=null;memoryState=null;
+hide('lobby');hide('games');show('home');
+};
+
+$('start').onclick=async()=>{
+await update(ref(db,`rooms/${room}`),{
+started:true,round:1,phase:'race',phaseData:{}
+});
+};
+
 const trivia=[
 ['¿Qué se coloca tradicionalmente en la punta del árbol?',['Una estrella','Un zapato','Una campana','Un regalo'],0],
 ['¿Qué reno tiene la nariz roja?',['Trueno','Rodolfo','Cometa','Cupido'],1],
-['¿En qué fecha se celebra Nochebuena?',['วันที่ 1','24 de diciembre','31 de diciembre','25 de diciembre'],1],
+['¿En qué fecha se celebra Nochebuena?',['1 de diciembre','24 de diciembre','31 de diciembre','25 de diciembre'],1],
 ['¿Qué bebida caliente se asocia con la Navidad?',['Limonada','Chocolate caliente','Té helado','Agua'],1],
 ['¿Quién reparte regalos en muchas tradiciones?',['El Hada','Santa Claus','Un pirata','El conejo'],1]
 ];
+
 const emojis=['🎄','🎅','🦌','🎁','❄️','⛄','🔔','🍪'];
-function renderGame(){let d=roomData,phase=d.phase||'race';$('round').textContent=`RONDA ${d.round||1}/4`;scoreHTML();let area=$('gameArea');if(phase==='race'){ $('gameTitle').textContent='🦌 CARRERA DE RENOS';area.innerHTML=`<p>¡Apretá el botón para avanzar! El primero en llegar a 20 pasos gana.</p><div class="big">🏁 ${Object.values(d.players||{}).map(p=>`${esc(p.name)}: ${'🦌'.repeat(Math.min(10,Math.floor((p.progress||0)/2)))} ${p.progress||0}/20`).join('<br>')}</div><button id="raceBtn">¡CORRER! +1 PASO</button>`;$('raceBtn').onclick=async()=>{let p=ref(db,`rooms/${room}/players/${uid}`);await runTransaction(p,x=>x?{...x,progress:Math.min(20,(x.progress||0)+1)}:x);let s=await get(ref(db,`rooms/${room}/players/${uid}`));if(s.val()?.progress>=20)await finishRound(uid,10)}}
-else if(phase==='trivia'){let q=trivia[(d.round-1)%trivia.length];area.innerHTML=`<h2>${q[0]}</h2><div class="answers">${q[1].map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}</div>`;area.querySelectorAll('button').forEach(b=>b.onclick=async()=>{let n=Number(b.dataset.a),correct=n===q[2];await update(ref(db,`rooms/${room}/players/${uid}`),{lastAnswer:n,answered:true,score:(roomData.players[uid].score||0)+(correct?5:0)});say('gameMsg',correct?'¡Correcto! +5 puntos':'¡Casi! La respuesta correcta era '+q[1][q[2]]);area.querySelectorAll('button').forEach(x=>x.disabled=true);if(isHost)setTimeout(nextRound,3500)})}
-else if(phase==='memory'){let arr=d.phaseData?.cards||[...emojis,...emojis].sort(()=>Math.random()-.5);area.innerHTML='<p>Encontrá las parejas. Cada jugador juega en su propio turno.</p><div class="cards">'+arr.map((e,i)=>`<button class="card" data-i="${i}">?</button>`).join('')+'</div><p id="memoryStatus">Parejas encontradas: 0/8</p>';let opened=[],matched=[];area.querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;if(opened.length===2||matched.includes(i)||opened.includes(i))return;opened.push(i);b.textContent=arr[i];b.classList.add('open');if(opened.length===2){if(arr[opened[0]]===arr[opened[1]]){matched.push(...opened);say('memoryStatus',`Parejas encontradas: ${matched.length/2}/8`);if(matched.length===16){update(ref(db,`rooms/${room}/players/${uid}/score`),(roomData.players[uid].score||0)+10);say('gameMsg','¡Completaste la memoria! +10 puntos')}}else setTimeout(()=>{opened.forEach(j=>{let x=area.querySelector(`[data-i="${j}"]`);if(x){x.textContent='?';x.classList.remove('open')}});opened=[]},700);if(matched.length===16)opened=[];else if(matched.length%2===0&&matched.length)opened=[];}})}
-else if(phase==='roulette'){let tasks=['Hacé tu mejor risa de Santa Claus','Cantá una línea de un villancico','Imitá a un reno','Decí tres cosas rojas','Contá tu recuerdo navideño favorito','Hacé una pose de muñeco de nieve','Decí un trabalenguas','Mandá un saludo navideño'];area.innerHTML=`<div class="big" style="text-align:center">🎡 RULETA DE RETOS</div><p style="text-align:center">Girás la ruleta y cumplís el reto.</p><div id="task" class="panel" style="text-align:center;font-size:30px">🎁 ¿Listo para el reto?</div><button id="spin">GIRAR RULETA</button> <button class="secondary" id="done">¡LO HICE! +3 PTS</button>`;$('spin').onclick=()=>{say('task','🎄 '+tasks[Math.floor(Math.random()*tasks.length)])};$('done').onclick=async()=>{await update(ref(db,`rooms/${room}/players/${uid}/score`),(roomData.players[uid].score||0)+3);say('gameMsg','¡Puntos sumados!');}}
-else if(phase==='winner'){let winner=Object.values(d.players||{}).sort((a,b)=>(b.score||0)-(a.score||0))[0];area.innerHTML=`<div style="text-align:center"><div style="font-size:70px">🏆</div><h2>¡CAMPEÓN DE NAVIDAD!</h2><div class="big">${esc(winner?.name||'')}</div><p>${winner?.score||0} puntos</p><p>¡Gracias por jugar Christmas Party!</p></div>`}
+
+async function addPoints(points){
+await runTransaction(ref(db,`rooms/${room}/players/${uid}/score`),v=>(v||0)+points);
 }
-async function finishRound(winner,pts){if(!isHost)return;await update(ref(db,`rooms/${room}/players/${winner}`),{score:(roomData.players[winner].score||0)+pts});nextRound()}
-async function nextRound(){if(!isHost)return;let n=(roomData.round||1)+1;let phase=['race','trivia','memory','roulette','winner'][n-1]||'winner';let phaseData=phase==='memory'?{cards:[...emojis,...emojis].sort(()=>Math.random()-.5)}:{};await update(ref(db,`rooms/${room}`),{round:Math.min(n,5),phase,phaseData});}
+
+async function nextRound(){
+if(advancing)return;
+advancing=true;
+try{
+const r=ref(db,`rooms/${room}`);
+await runTransaction(r,d=>{
+if(!d||!d.started||d.phase==='winner')return;
+let n=(d.round||1)+1;
+let phase=['race','trivia','memory','roulette','winner'][n-1]||'winner';
+let phaseData=phase==='memory'
+?{cards:[...emojis,...emojis].sort(()=>Math.random()-.5)}
+:{};
+return {...d,round:Math.min(n,5),phase,phaseData};
+});
+memoryState=null;
+}catch(e){
+console.error(e);
+}finally{
+setTimeout(()=>{advancing=false},1200);
+}
+}
+
+async function renderGame(){
+let d=roomData;
+if(!d)return;
+let phase=d.phase||'race';
+$('round').textContent=`RONDA ${d.round||1}/4`;
+scoreHTML();
+let area=$('gameArea');
+
+if(phase==='race'){
+$('gameTitle').textContent='🦌 CARRERA DE RENOS';
+area.innerHTML=`
+<p>¡Apretá el botón para avanzar! El primero en llegar a 20 pasos gana.</p>
+<div class="big">🏁 ${Object.values(d.players||{}).map(p=>
+`${esc(p.name)}: ${'🦌'.repeat(Math.min(10,Math.floor((p.progress||0)/2)))} ${p.progress||0}/20`
+).join('<br>')}</div>
+<button id="raceBtn">¡CORRER! +1 PASO</button>`;
+$('raceBtn').onclick=async()=>{
+let p=ref(db,`rooms/${room}/players/${uid}/progress`);
+let result=await runTransaction(p,v=>Math.min(20,(v||0)+1));
+if(result.committed&&result.snapshot.val()>=20){
+await addPoints(10);
+await nextRound();
+}
+};
+
+}else if(phase==='trivia'){
+$('gameTitle').textContent='🎄 TRIVIA NAVIDEÑA';
+let q=trivia[(d.round-1)%trivia.length];
+area.innerHTML=`<h2>${q[0]}</h2><div class="answers">
+${q[1].map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}
+</div>`;
+area.querySelectorAll('button').forEach(b=>{
+b.onclick=async()=>{
+area.querySelectorAll('button').forEach(x=>x.disabled=true);
+let correct=Number(b.dataset.a)===q[2];
+if(correct)await addPoints(5);
+say('gameMsg',correct?'¡Correcto! +5 puntos':'¡Casi! La respuesta correcta era '+q[1][q[2]]);
+if(isHost)setTimeout(nextRound,3500);
+};
+});
+
+}else if(phase==='memory'){
+$('gameTitle').textContent='🧠 MEMORIA NAVIDEÑA';
+let arr=d.phaseData?.cards||[...emojis,...emojis].sort(()=>Math.random()-.5);
+
+if(!memoryState||memoryState.round!==d.round){
+memoryState={round:d.round,opened:[],matched:[],busy:false};
+}
+
+let state=memoryState;
+
+area.innerHTML=`
+<p>Encontrá las parejas. Cada jugador juega en su propio turno.</p>
+<div class="cards">
+${arr.map((e,i)=>`<button class="card" data-i="${i}">?</button>`).join('')}
+</div>
+<p id="memoryStatus">Parejas encontradas: ${state.matched.length/2}/8</p>
+`;
+
+function paintMemory(){
+area.querySelectorAll('.card').forEach(b=>{
+let i=Number(b.dataset.i);
+if(state.matched.includes(i)||state.opened.includes(i)){
+b.textContent=arr[i];
+b.classList.add('open');
+}else{
+b.textContent='?';
+b.classList.remove('open');
+}
+});
+say('memoryStatus',`Parejas encontradas: ${state.matched.length/2}/8`);
+}
+
+area.querySelectorAll('.card').forEach(b=>{
+b.onclick=async()=>{
+let i=Number(b.dataset.i);
+if(state.busy||state.matched.includes(i)||state.opened.includes(i))return;
+
+state.opened.push(i);
+paintMemory();
+
+if(state.opened.length===2){
+state.busy=true;
+let [a,c]=state.opened;
+
+if(arr[a]===arr[c]){
+state.matched.push(a,c);
+state.opened=[];
+state.busy=false;
+paintMemory();
+
+if(state.matched.length===16){
+await addPoints(10);
+say('gameMsg','¡Completaste la memoria! +10 puntos. Pasando a la siguiente ronda...');
+setTimeout(nextRound,1800);
+}
+}else{
+setTimeout(()=>{
+state.opened=[];
+state.busy=false;
+paintMemory();
+},900);
+}
+}
+};
+});
+
+}else if(phase==='roulette'){
+$('gameTitle').textContent='🎡 RULETA DE RETOS';
+let tasks=[
+'Hacé tu mejor risa de Santa Claus',
+'Cantá una línea de un villancico',
+'Imitá a un reno',
+'Decí tres cosas rojas',
+'Contá tu recuerdo navideño favorito',
+'Hacé una pose de muñeco de nieve',
+'Decí un trabalenguas',
+'Mandá un saludo navideño'
+];
+
+area.innerHTML=`
+<div class="big" style="text-align:center">🎡 RULETA DE RETOS</div>
+<p style="text-align:center">Girás la ruleta y cumplís el reto.</p>
+<div id="task" class="panel" style="text-align:center;font-size:30px">🎁 ¿Listo para el reto?</div>
+<button id="spin">GIRAR RULETA</button>
+<button class="secondary" id="done">¡LO HICE! +3 PTS</button>`;
+
+$('spin').onclick=()=>{
+say('task','🎄 '+tasks[Math.floor(Math.random()*tasks.length)]);
+};
+$('done').onclick=async()=>{
+await addPoints(3);
+say('gameMsg','¡Puntos sumados! Pasando al resultado...');
+setTimeout(nextRound,1500);
+};
+
+}else if(phase==='winner'){
+$('gameTitle').textContent='🏆 RESULTADO FINAL';
+let winner=Object.values(d.players||{}).sort((a,b)=>(b.score||0)-(a.score||0))[0];
+area.innerHTML=`
+<div style="text-align:center">
+<div style="font-size:70px">🏆</div>
+<h2>¡CAMPEÓN DE NAVIDAD!</h2>
+<div class="big">${esc(winner?.name||'')}</div>
+<p>${winner?.score||0} puntos</p>
+<p>¡Gracias por jugar Christmas Party!</p>
+</div>`;
+}
+}
+
 init();
-</script></body></html>
+</script>
+</body>
+</html>
