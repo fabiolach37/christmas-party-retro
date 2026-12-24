@@ -57,13 +57,14 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getDatabase,ref,set,get,update,onValue,runTransaction,remove,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-// 1) Pegá aquí la configuración de tu proyecto Firebase (ver README).
 const firebaseConfig = {
-  apiKey: "PEGAR_API_KEY",
-  authDomain: "PEGAR_AUTH_DOMAIN",
-  databaseURL: "PEGAR_DATABASE_URL",
-  projectId: "PEGAR_PROJECT_ID",
-  appId: "PEGAR_APP_ID"
+  apiKey: "AIzaSyDFc-0kDE8ujcbqB5rko70QttGtkIdUFGc",
+  authDomain: "christmas-party-retro.firebaseapp.com",
+  databaseURL: "https://christmas-party-retro-default-rtdb.firebaseio.com",
+  projectId: "christmas-party-retro",
+  storageBucket: "christmas-party-retro.firebasestorage.app",
+  messagingSenderId: "696695864058",
+  appId: "1:696695864058:web:51d95ba688f4f86f4fa743"
 };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PEGAR_"));
 let db,uid,room,me,isHost=false,unsubscribe=null,roomData=null,turnTimer=null;
